@@ -1,5 +1,6 @@
 """Read-only, cancellable traversal. No Tk calls on worker threads."""
 
+import logging
 import os
 import stat
 from dataclasses import dataclass
@@ -63,6 +64,9 @@ class Scan:
             except Cancelled:
                 pass  # The UI detaches this queue on cancellation.
             except Exception as exc:
+                # Keep the traceback in a developer console and notify the UI
+                # even if the worker fails outside a filesystem operation.
+                logging.getLogger(__name__).exception("Scan worker failed")
                 if not self.stop.is_set():
                     try:
                         self.send("error", str(exc))
