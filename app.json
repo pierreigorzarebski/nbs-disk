@@ -1,0 +1,6 @@
+{
+  "slug": "nbs-disk",
+  "name": "Disk",
+  "version": "0.1.0",
+  "summary": "Map storage and verify duplicate files."
+}
